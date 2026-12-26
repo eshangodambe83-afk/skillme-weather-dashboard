@@ -72,33 +72,95 @@
     <div class="atmo-mist"></div>
   </div>
 
-  <svg class="liquid-glass-defs" aria-hidden="true" focusable="false">
+  <!-- Shared hidden SVG defs: optical refraction + reusable crisp weather icons -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
     <defs>
       <filter id="liquid-glass-refract" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
         <feTurbulence type="fractalNoise" baseFrequency="0.009 0.025" numOctaves="2" seed="7" result="lensNoise" />
         <feGaussianBlur in="lensNoise" stdDeviation="6" result="smoothLens" />
         <feDisplacementMap in="SourceGraphic" in2="smoothLens" scale="7" xChannelSelector="R" yChannelSelector="G" />
       </filter>
+
+      <linearGradient id="icon-sun-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#ffe57f" />
+        <stop offset="100%" stop-color="#ffb300" />
+      </linearGradient>
+
+      <linearGradient id="icon-cloud-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#ffffff" />
+        <stop offset="100%" stop-color="#d4e2f0" />
+      </linearGradient>
+
+      <linearGradient id="icon-rain-cloud-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#e3edf7" />
+        <stop offset="100%" stop-color="#9fb6cc" />
+      </linearGradient>
+
+      <symbol id="icon-sunny" viewBox="0 0 48 48">
+        <circle cx="24" cy="24" r="9.5" fill="url(#icon-sun-grad)" />
+        <g stroke="#ffd54f" stroke-width="3" stroke-linecap="round">
+          <line x1="24" y1="5" x2="24" y2="9.5" />
+          <line x1="24" y1="38.5" x2="24" y2="43" />
+          <line x1="5" y1="24" x2="9.5" y2="24" />
+          <line x1="38.5" y1="24" x2="43" y2="24" />
+          <line x1="10.6" y1="10.6" x2="13.8" y2="13.8" />
+          <line x1="34.2" y1="34.2" x2="37.4" y2="37.4" />
+          <line x1="37.4" y1="10.6" x2="34.2" y2="13.8" />
+          <line x1="13.8" y1="34.2" x2="10.6" y2="37.4" />
+        </g>
+      </symbol>
+
+      <symbol id="icon-partly-cloudy" viewBox="0 0 48 48">
+        <circle cx="19" cy="18" r="7.5" fill="url(#icon-sun-grad)" />
+        <g stroke="#ffd54f" stroke-width="2.4" stroke-linecap="round">
+          <line x1="19" y1="5.5" x2="19" y2="8" />
+          <line x1="6.5" y1="18" x2="9" y2="18" />
+          <line x1="10.2" y1="9.2" x2="12" y2="11" />
+          <line x1="27.8" y1="9.2" x2="26" y2="11" />
+        </g>
+        <path d="M16 36h18.5a6.5 6.5 0 0 0 .8-12.95A9.5 9.5 0 0 0 17.4 20.5a7 7 0 0 0-1.4 15.5Z" fill="url(#icon-cloud-grad)" />
+      </symbol>
+
+      <symbol id="icon-cloudy" viewBox="0 0 48 48">
+        <path d="M14 35h20.5a7 7 0 0 0 .9-13.94 10 10 0 0 0-18.9-2.2A7.5 7.5 0 0 0 14 35Z" fill="url(#icon-cloud-grad)" />
+      </symbol>
+
+      <symbol id="icon-rainy" viewBox="0 0 48 48">
+        <path d="M13.5 30h21a6.5 6.5 0 0 0 .8-12.95 9.5 9.5 0 0 0-17.9-2.1A7 7 0 0 0 13.5 30Z" fill="url(#icon-rain-cloud-grad)" />
+        <g stroke="#7cc4ff" stroke-width="2.8" stroke-linecap="round">
+          <line x1="18" y1="34" x2="15.5" y2="41" />
+          <line x1="26" y1="34" x2="23.5" y2="41" />
+          <line x1="34" y1="34" x2="31.5" y2="41" />
+        </g>
+      </symbol>
     </defs>
   </svg>
 
   <main class="dashboard">
     <header class="dashboard-header">
       <h1 class="dashboard-title">Weather Dashboard</h1>
-      <form class="search-form" role="search">
-        <label class="search-label" for="city-input">City</label>
-        <div class="search-input-wrap">
-          <input
-            class="search-input"
-            type="text"
-            id="city-input"
-            name="city"
-            placeholder="Search for a city..."
-            aria-label="Search for a city"
-          >
+
+      <div class="header-controls">
+        <form class="search-form" role="search">
+          <label class="search-label" for="city-input">City</label>
+          <div class="search-input-wrap">
+            <input
+              class="search-input"
+              type="text"
+              id="city-input"
+              name="city"
+              placeholder="Search for a city..."
+              aria-label="Search for a city"
+            >
+          </div>
+          <button class="search-button" type="submit">Search</button>
+        </form>
+
+        <div class="unit-toggle" role="group" aria-label="Temperature unit">
+          <button class="unit-button is-active" type="button" data-unit="C" aria-pressed="true">°C</button>
+          <button class="unit-button" type="button" data-unit="F" aria-pressed="false">°F</button>
         </div>
-        <button class="search-button" type="submit">Search</button>
-      </form>
+      </div>
     </header>
 
     <section class="current-weather" aria-labelledby="current-weather-heading" data-weather="partly-cloudy">
@@ -107,10 +169,13 @@
         <div class="current-location">
           <p class="current-city">Mumbai</p>
           <p class="current-condition">Partly Cloudy</p>
+          <p class="current-feels">Feels like <span class="feels-value" data-temp-c="32">32°C</span></p>
         </div>
         <div class="current-temp-group">
-          <span class="current-icon" role="img" aria-label="Partly cloudy">⛅</span>
-          <p class="current-temp">29°C</p>
+          <svg class="current-icon" viewBox="0 0 48 48" role="img" aria-label="Partly cloudy">
+            <use href="#icon-partly-cloudy" />
+          </svg>
+          <p class="current-temp" data-temp-c="29">29°C</p>
         </div>
       </div>
 
@@ -123,72 +188,156 @@
           <dt class="detail-label">Humidity</dt>
           <dd class="current-humidity">68%</dd>
         </div>
+        <div class="detail-item">
+          <dt class="detail-label">UV Index</dt>
+          <dd class="current-uv">6 · High</dd>
+        </div>
+        <div class="detail-item">
+          <dt class="detail-label">Pressure</dt>
+          <dd class="current-pressure">1012 hPa</dd>
+        </div>
       </dl>
+    </section>
+
+    <section class="hourly-section" aria-labelledby="hourly-heading">
+      <h2 id="hourly-heading" class="section-heading">Hourly Forecast</h2>
+      <div class="hourly-row">
+        <article class="hourly-card">
+          <p class="hourly-time">Now</p>
+          <svg class="hourly-icon" viewBox="0 0 48 48" role="img" aria-label="Partly cloudy">
+            <use href="#icon-partly-cloudy" />
+          </svg>
+          <p class="hourly-temp" data-temp-c="29">29°</p>
+        </article>
+        <article class="hourly-card">
+          <p class="hourly-time">2 PM</p>
+          <svg class="hourly-icon" viewBox="0 0 48 48" role="img" aria-label="Sunny">
+            <use href="#icon-sunny" />
+          </svg>
+          <p class="hourly-temp" data-temp-c="30">30°</p>
+        </article>
+        <article class="hourly-card">
+          <p class="hourly-time">3 PM</p>
+          <svg class="hourly-icon" viewBox="0 0 48 48" role="img" aria-label="Sunny">
+            <use href="#icon-sunny" />
+          </svg>
+          <p class="hourly-temp" data-temp-c="31">31°</p>
+        </article>
+        <article class="hourly-card">
+          <p class="hourly-time">4 PM</p>
+          <svg class="hourly-icon" viewBox="0 0 48 48" role="img" aria-label="Partly cloudy">
+            <use href="#icon-partly-cloudy" />
+          </svg>
+          <p class="hourly-temp" data-temp-c="30">30°</p>
+        </article>
+        <article class="hourly-card">
+          <p class="hourly-time">5 PM</p>
+          <svg class="hourly-icon" viewBox="0 0 48 48" role="img" aria-label="Partly cloudy">
+            <use href="#icon-partly-cloudy" />
+          </svg>
+          <p class="hourly-temp" data-temp-c="29">29°</p>
+        </article>
+        <article class="hourly-card">
+          <p class="hourly-time">6 PM</p>
+          <svg class="hourly-icon" viewBox="0 0 48 48" role="img" aria-label="Cloudy">
+            <use href="#icon-cloudy" />
+          </svg>
+          <p class="hourly-temp" data-temp-c="28">28°</p>
+        </article>
+        <article class="hourly-card">
+          <p class="hourly-time">7 PM</p>
+          <svg class="hourly-icon" viewBox="0 0 48 48" role="img" aria-label="Cloudy">
+            <use href="#icon-cloudy" />
+          </svg>
+          <p class="hourly-temp" data-temp-c="27">27°</p>
+        </article>
+        <article class="hourly-card">
+          <p class="hourly-time">8 PM</p>
+          <svg class="hourly-icon" viewBox="0 0 48 48" role="img" aria-label="Rainy">
+            <use href="#icon-rainy" />
+          </svg>
+          <p class="hourly-temp" data-temp-c="26">26°</p>
+        </article>
+      </div>
     </section>
 
     <section class="forecast-section" aria-labelledby="forecast-heading">
       <h2 id="forecast-heading" class="section-heading">7-Day Forecast</h2>
       <div class="forecast-row">
-        <article class="forecast-card" data-weather="sunny" data-condition="Sunny" data-icon="☀️" data-temp="31°C" data-wind="10 km/h" data-humidity="52%" tabindex="0" role="button" aria-label="Show Monday forecast: Sunny, 31 degrees">
+        <article class="forecast-card" data-weather="sunny" data-condition="Sunny" data-icon="icon-sunny" data-temp-c="31" data-feels-c="34" data-wind="10 km/h" data-humidity="52%" data-uv="8 · Very High" data-pressure="1014 hPa" tabindex="0" role="button" aria-label="Show Monday forecast: Sunny, 31 degrees">
           <h3 class="forecast-day">Mon</h3>
-          <span class="forecast-icon" role="img" aria-label="Sunny">☀️</span>
+          <svg class="forecast-icon" viewBox="0 0 48 48" role="img" aria-label="Sunny">
+            <use href="#icon-sunny" />
+          </svg>
           <p class="forecast-temps">
-            <span class="forecast-high">31°</span>
-            <span class="forecast-low">24°</span>
+            <span class="forecast-high" data-temp-c="31">31°</span>
+            <span class="forecast-low" data-temp-c="24">24°</span>
           </p>
         </article>
 
-        <article class="forecast-card is-active" data-weather="partly-cloudy" data-condition="Partly Cloudy" data-icon="⛅" data-temp="29°C" data-wind="14 km/h" data-humidity="68%" tabindex="0" role="button" aria-label="Show Tuesday forecast: Partly Cloudy, 29 degrees">
+        <article class="forecast-card is-active" data-weather="partly-cloudy" data-condition="Partly Cloudy" data-icon="icon-partly-cloudy" data-temp-c="29" data-feels-c="32" data-wind="14 km/h" data-humidity="68%" data-uv="6 · High" data-pressure="1012 hPa" tabindex="0" role="button" aria-label="Show Tuesday forecast: Partly Cloudy, 29 degrees">
           <h3 class="forecast-day">Tue</h3>
-          <span class="forecast-icon" role="img" aria-label="Partly cloudy">⛅</span>
+          <svg class="forecast-icon" viewBox="0 0 48 48" role="img" aria-label="Partly cloudy">
+            <use href="#icon-partly-cloudy" />
+          </svg>
           <p class="forecast-temps">
-            <span class="forecast-high">30°</span>
-            <span class="forecast-low">24°</span>
+            <span class="forecast-high" data-temp-c="30">30°</span>
+            <span class="forecast-low" data-temp-c="24">24°</span>
           </p>
         </article>
 
-        <article class="forecast-card" data-weather="cloudy" data-condition="Cloudy" data-icon="☁️" data-temp="28°C" data-wind="18 km/h" data-humidity="74%" tabindex="0" role="button" aria-label="Show Wednesday forecast: Cloudy, 28 degrees">
+        <article class="forecast-card" data-weather="cloudy" data-condition="Cloudy" data-icon="icon-cloudy" data-temp-c="28" data-feels-c="30" data-wind="18 km/h" data-humidity="74%" data-uv="4 · Moderate" data-pressure="1009 hPa" tabindex="0" role="button" aria-label="Show Wednesday forecast: Cloudy, 28 degrees">
           <h3 class="forecast-day">Wed</h3>
-          <span class="forecast-icon" role="img" aria-label="Cloudy">☁️</span>
+          <svg class="forecast-icon" viewBox="0 0 48 48" role="img" aria-label="Cloudy">
+            <use href="#icon-cloudy" />
+          </svg>
           <p class="forecast-temps">
-            <span class="forecast-high">28°</span>
-            <span class="forecast-low">23°</span>
+            <span class="forecast-high" data-temp-c="28">28°</span>
+            <span class="forecast-low" data-temp-c="23">23°</span>
           </p>
         </article>
 
-        <article class="forecast-card" data-weather="rainy" data-condition="Rainy" data-icon="🌧️" data-temp="26°C" data-wind="22 km/h" data-humidity="86%" tabindex="0" role="button" aria-label="Show Thursday forecast: Rainy, 26 degrees">
+        <article class="forecast-card" data-weather="rainy" data-condition="Rainy" data-icon="icon-rainy" data-temp-c="26" data-feels-c="28" data-wind="22 km/h" data-humidity="86%" data-uv="2 · Low" data-pressure="1004 hPa" tabindex="0" role="button" aria-label="Show Thursday forecast: Rainy, 26 degrees">
           <h3 class="forecast-day">Thu</h3>
-          <span class="forecast-icon" role="img" aria-label="Rain">🌧️</span>
+          <svg class="forecast-icon" viewBox="0 0 48 48" role="img" aria-label="Rainy">
+            <use href="#icon-rainy" />
+          </svg>
           <p class="forecast-temps">
-            <span class="forecast-high">26°</span>
-            <span class="forecast-low">22°</span>
+            <span class="forecast-high" data-temp-c="26">26°</span>
+            <span class="forecast-low" data-temp-c="22">22°</span>
           </p>
         </article>
 
-        <article class="forecast-card" data-weather="rainy" data-condition="Light Rain" data-icon="🌧️" data-temp="27°C" data-wind="19 km/h" data-humidity="82%" tabindex="0" role="button" aria-label="Show Friday forecast: Light Rain, 27 degrees">
+        <article class="forecast-card" data-weather="rainy" data-condition="Light Rain" data-icon="icon-rainy" data-temp-c="27" data-feels-c="29" data-wind="19 km/h" data-humidity="82%" data-uv="3 · Moderate" data-pressure="1006 hPa" tabindex="0" role="button" aria-label="Show Friday forecast: Light Rain, 27 degrees">
           <h3 class="forecast-day">Fri</h3>
-          <span class="forecast-icon" role="img" aria-label="Rain">🌧️</span>
+          <svg class="forecast-icon" viewBox="0 0 48 48" role="img" aria-label="Rainy">
+            <use href="#icon-rainy" />
+          </svg>
           <p class="forecast-temps">
-            <span class="forecast-high">27°</span>
-            <span class="forecast-low">22°</span>
+            <span class="forecast-high" data-temp-c="27">27°</span>
+            <span class="forecast-low" data-temp-c="22">22°</span>
           </p>
         </article>
 
-        <article class="forecast-card" data-weather="partly-cloudy" data-condition="Partly Cloudy" data-icon="⛅" data-temp="29°C" data-wind="13 km/h" data-humidity="65%" tabindex="0" role="button" aria-label="Show Saturday forecast: Partly Cloudy, 29 degrees">
+        <article class="forecast-card" data-weather="partly-cloudy" data-condition="Partly Cloudy" data-icon="icon-partly-cloudy" data-temp-c="29" data-feels-c="31" data-wind="13 km/h" data-humidity="65%" data-uv="6 · High" data-pressure="1011 hPa" tabindex="0" role="button" aria-label="Show Saturday forecast: Partly Cloudy, 29 degrees">
           <h3 class="forecast-day">Sat</h3>
-          <span class="forecast-icon" role="img" aria-label="Partly cloudy">⛅</span>
+          <svg class="forecast-icon" viewBox="0 0 48 48" role="img" aria-label="Partly cloudy">
+            <use href="#icon-partly-cloudy" />
+          </svg>
           <p class="forecast-temps">
-            <span class="forecast-high">29°</span>
-            <span class="forecast-low">23°</span>
+            <span class="forecast-high" data-temp-c="29">29°</span>
+            <span class="forecast-low" data-temp-c="23">23°</span>
           </p>
         </article>
 
-        <article class="forecast-card" data-weather="sunny" data-condition="Sunny" data-icon="☀️" data-temp="32°C" data-wind="9 km/h" data-humidity="49%" tabindex="0" role="button" aria-label="Show Sunday forecast: Sunny, 32 degrees">
+        <article class="forecast-card" data-weather="sunny" data-condition="Sunny" data-icon="icon-sunny" data-temp-c="32" data-feels-c="35" data-wind="9 km/h" data-humidity="49%" data-uv="8 · Very High" data-pressure="1015 hPa" tabindex="0" role="button" aria-label="Show Sunday forecast: Sunny, 32 degrees">
           <h3 class="forecast-day">Sun</h3>
-          <span class="forecast-icon" role="img" aria-label="Sunny">☀️</span>
+          <svg class="forecast-icon" viewBox="0 0 48 48" role="img" aria-label="Sunny">
+            <use href="#icon-sunny" />
+          </svg>
           <p class="forecast-temps">
-            <span class="forecast-high">32°</span>
-            <span class="forecast-low">25°</span>
+            <span class="forecast-high" data-temp-c="32">32°</span>
+            <span class="forecast-low" data-temp-c="25">25°</span>
           </p>
         </article>
       </div>
