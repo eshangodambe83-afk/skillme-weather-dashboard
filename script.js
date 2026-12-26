@@ -17,12 +17,6 @@ const WEATHER_CLASSES = [
   'weather-rainy',
 ];
 
-const BODY_THEMES = [
-  'theme-sunny',
-  'theme-cloudy',
-  'theme-rainy',
-];
-
 function applyWeatherState(card) {
   const weather = card.dataset.weather;
   const condition = card.dataset.condition;
@@ -31,15 +25,13 @@ function applyWeatherState(card) {
   const wind = card.dataset.wind;
   const humidity = card.dataset.humidity;
 
-  if (!currentWeatherCard || !weather) return;
+  if (!weather) return;
 
-  currentWeatherCard.classList.remove(...WEATHER_CLASSES);
-  currentWeatherCard.classList.add(`weather-${weather}`);
-  currentWeatherCard.dataset.weather = weather;
+  document.body.classList.remove(...WEATHER_CLASSES);
+  document.body.classList.add(`weather-${weather}`);
 
-  document.body.classList.remove(...BODY_THEMES);
-  if (weather === 'sunny' || weather === 'cloudy' || weather === 'rainy') {
-    document.body.classList.add(`theme-${weather}`);
+  if (currentWeatherCard) {
+    currentWeatherCard.dataset.weather = weather;
   }
 
   if (currentCondition && condition) currentCondition.textContent = condition;

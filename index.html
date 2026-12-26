@@ -6,7 +6,72 @@
   <title>Weather Dashboard</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="weather-partly-cloudy">
+  <div class="weather-backdrop" aria-hidden="true">
+    <div class="atmo-sky-glow"></div>
+    <div class="atmo-sun-rays"></div>
+    <div class="atmo-sun-core"></div>
+    <div class="atmo-lens-flare flare-1"></div>
+    <div class="atmo-lens-flare flare-2"></div>
+    <svg class="atmo-clouds" viewBox="0 0 1440 900" preserveAspectRatio="xMaxYMid slice" focusable="false">
+      <defs>
+        <filter id="cloud-wispy" x="-25%" y="-35%" width="150%" height="170%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.008 0.018" numOctaves="5" seed="14" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="95" xChannelSelector="R" yChannelSelector="G" result="displaced" />
+          <feGaussianBlur in="displaced" stdDeviation="16" />
+        </filter>
+        <filter id="cloud-soft" x="-25%" y="-35%" width="150%" height="170%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.011 0.022" numOctaves="4" seed="42" result="noise2" />
+          <feDisplacementMap in="SourceGraphic" in2="noise2" scale="72" xChannelSelector="R" yChannelSelector="G" result="displaced2" />
+          <feGaussianBlur in="displaced2" stdDeviation="12" />
+        </filter>
+        <radialGradient id="cloud-light" cx="62%" cy="22%" r="68%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="0.92" />
+          <stop offset="48%" stop-color="#e8f1fa" stop-opacity="0.7" />
+          <stop offset="100%" stop-color="#a8c0d8" stop-opacity="0" />
+        </radialGradient>
+        <radialGradient id="cloud-shadow" cx="48%" cy="68%" r="62%">
+          <stop offset="0%" stop-color="#6c87a4" stop-opacity="0.58" />
+          <stop offset="65%" stop-color="#4e6988" stop-opacity="0.28" />
+          <stop offset="100%" stop-color="#354b65" stop-opacity="0" />
+        </radialGradient>
+      </defs>
+      <g class="cloud-layer-back" filter="url(#cloud-wispy)">
+        <ellipse cx="1140" cy="220" rx="420" ry="155" fill="url(#cloud-shadow)" />
+        <ellipse cx="1260" cy="175" rx="390" ry="135" fill="url(#cloud-light)" />
+        <ellipse cx="900" cy="300" rx="310" ry="105" fill="url(#cloud-light)" opacity="0.55" />
+        <ellipse cx="1180" cy="640" rx="460" ry="140" fill="url(#cloud-light)" opacity="0.45" />
+        <ellipse cx="320" cy="760" rx="360" ry="110" fill="url(#cloud-light)" opacity="0.32" />
+      </g>
+      <g class="cloud-layer-front" filter="url(#cloud-soft)">
+        <ellipse cx="1220" cy="295" rx="355" ry="115" fill="url(#cloud-shadow)" opacity="0.68" />
+        <ellipse cx="1185" cy="225" rx="340" ry="108" fill="url(#cloud-light)" opacity="0.92" />
+        <ellipse cx="1360" cy="270" rx="260" ry="96" fill="url(#cloud-light)" opacity="0.86" />
+        <ellipse cx="860" cy="540" rx="300" ry="86" fill="url(#cloud-light)" opacity="0.48" />
+        <ellipse cx="1280" cy="580" rx="340" ry="100" fill="url(#cloud-shadow)" opacity="0.35" />
+      </g>
+    </svg>
+    <div class="atmo-rain">
+      <span class="rain-streak"></span>
+      <span class="rain-streak"></span>
+      <span class="rain-streak"></span>
+      <span class="rain-streak"></span>
+      <span class="rain-streak"></span>
+      <span class="rain-streak"></span>
+      <span class="rain-streak"></span>
+      <span class="rain-streak"></span>
+      <span class="rain-streak"></span>
+      <span class="rain-streak"></span>
+      <span class="rain-streak"></span>
+      <span class="rain-streak"></span>
+      <span class="rain-streak"></span>
+      <span class="rain-streak"></span>
+      <span class="rain-streak"></span>
+      <span class="rain-streak"></span>
+    </div>
+    <div class="atmo-mist"></div>
+  </div>
+
   <main class="dashboard">
     <header class="dashboard-header">
       <h1 class="dashboard-title">Weather Dashboard</h1>
@@ -24,64 +89,7 @@
       </form>
     </header>
 
-    <section class="current-weather weather-partly-cloudy" aria-labelledby="current-weather-heading" data-weather="partly-cloudy">
-      <div class="weather-backdrop" aria-hidden="true">
-        <div class="atmo-sky-glow"></div>
-        <div class="atmo-sun-rays"></div>
-        <div class="atmo-sun-core"></div>
-        <div class="atmo-lens-flare flare-1"></div>
-        <div class="atmo-lens-flare flare-2"></div>
-        <svg class="atmo-clouds" viewBox="0 0 800 320" preserveAspectRatio="xMaxYMid slice" focusable="false">
-          <defs>
-            <filter id="cloud-wispy" x="-25%" y="-35%" width="150%" height="170%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.011 0.024" numOctaves="5" seed="14" result="noise" />
-              <feDisplacementMap in="SourceGraphic" in2="noise" scale="52" xChannelSelector="R" yChannelSelector="G" result="displaced" />
-              <feGaussianBlur in="displaced" stdDeviation="10" />
-            </filter>
-            <filter id="cloud-soft" x="-25%" y="-35%" width="150%" height="170%">
-              <feTurbulence type="fractalNoise" baseFrequency="0.014 0.028" numOctaves="4" seed="42" result="noise2" />
-              <feDisplacementMap in="SourceGraphic" in2="noise2" scale="40" xChannelSelector="R" yChannelSelector="G" result="displaced2" />
-              <feGaussianBlur in="displaced2" stdDeviation="8" />
-            </filter>
-            <radialGradient id="cloud-light" cx="62%" cy="22%" r="68%">
-              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
-              <stop offset="48%" stop-color="#e8f1fa" stop-opacity="0.78" />
-              <stop offset="100%" stop-color="#a8c0d8" stop-opacity="0" />
-            </radialGradient>
-            <radialGradient id="cloud-shadow" cx="48%" cy="68%" r="62%">
-              <stop offset="0%" stop-color="#7c96b2" stop-opacity="0.62" />
-              <stop offset="65%" stop-color="#5a7594" stop-opacity="0.32" />
-              <stop offset="100%" stop-color="#3c536d" stop-opacity="0" />
-            </radialGradient>
-          </defs>
-          <g class="cloud-layer-back" filter="url(#cloud-wispy)">
-            <ellipse cx="640" cy="112" rx="220" ry="86" fill="url(#cloud-shadow)" />
-            <ellipse cx="720" cy="84" rx="210" ry="74" fill="url(#cloud-light)" />
-            <ellipse cx="525" cy="148" rx="165" ry="54" fill="url(#cloud-light)" opacity="0.6" />
-          </g>
-          <g class="cloud-layer-front" filter="url(#cloud-soft)">
-            <ellipse cx="685" cy="136" rx="195" ry="62" fill="url(#cloud-shadow)" opacity="0.72" />
-            <ellipse cx="660" cy="96" rx="185" ry="58" fill="url(#cloud-light)" opacity="0.94" />
-            <ellipse cx="770" cy="116" rx="145" ry="50" fill="url(#cloud-light)" opacity="0.88" />
-          </g>
-        </svg>
-        <div class="atmo-rain">
-          <span class="rain-streak"></span>
-          <span class="rain-streak"></span>
-          <span class="rain-streak"></span>
-          <span class="rain-streak"></span>
-          <span class="rain-streak"></span>
-          <span class="rain-streak"></span>
-          <span class="rain-streak"></span>
-          <span class="rain-streak"></span>
-          <span class="rain-streak"></span>
-          <span class="rain-streak"></span>
-          <span class="rain-streak"></span>
-          <span class="rain-streak"></span>
-        </div>
-        <div class="atmo-mist"></div>
-      </div>
-
+    <section class="current-weather" aria-labelledby="current-weather-heading" data-weather="partly-cloudy">
       <h2 id="current-weather-heading" class="visually-hidden">Current Weather</h2>
       <div class="current-main">
         <div class="current-location">
