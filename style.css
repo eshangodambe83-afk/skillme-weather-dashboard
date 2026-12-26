@@ -339,72 +339,189 @@ body.weather-rainy .atmo-mist {
   text-shadow: 0 2px 12px rgba(8, 24, 42, 0.28);
 }
 
+.liquid-glass-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
 .search-form {
   display: flex;
   align-items: center;
-  gap: var(--space-xs);
-  flex: 1 1 300px;
-  max-width: 440px;
+  gap: 0.65rem;
+  flex: 1 1 320px;
+  max-width: 460px;
 }
 
 .search-label {
   font-size: 0.95rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.88);
-  text-shadow: 0 1px 6px rgba(8, 24, 42, 0.24);
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 6px rgba(8, 24, 42, 0.28);
+}
+
+/* Apple Liquid Glass Search Bar Capsule */
+.search-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.28) 0%,
+    rgba(255, 255, 255, 0.1) 48%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  backdrop-filter: url(#liquid-glass-refract) blur(10px) saturate(195%) brightness(1.08);
+  -webkit-backdrop-filter: blur(26px) saturate(195%) brightness(1.08);
+  box-shadow:
+    0 16px 36px rgba(6, 22, 40, 0.24),
+    0 3px 10px rgba(6, 22, 40, 0.12),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.88),
+    inset 1.5px 0 2px rgba(255, 255, 255, 0.45),
+    inset -1.5px 0 2px rgba(173, 222, 255, 0.36),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.42),
+    inset 0 -8px 16px rgba(10, 38, 68, 0.14);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+
+.search-input-wrap::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(255, 255, 255, 0.22) 32%,
+    rgba(165, 225, 255, 0.32) 66%,
+    rgba(255, 255, 255, 0.78) 100%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+.search-input-wrap::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 14px;
+  right: 14px;
+  height: 46%;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.46) 0%,
+    rgba(255, 255, 255, 0.08) 68%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.search-input-wrap:focus-within {
+  transform: translateY(-1px) scale(1.012);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.14) 50%,
+    rgba(255, 255, 255, 0.28) 100%
+  );
+  box-shadow:
+    0 20px 42px rgba(6, 22, 40, 0.28),
+    0 0 0 3px rgba(255, 255, 255, 0.26),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
+    inset 1.5px 0 2px rgba(255, 255, 255, 0.52),
+    inset -1.5px 0 2px rgba(173, 222, 255, 0.45),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.52),
+    inset 0 -8px 16px rgba(10, 38, 68, 0.14);
 }
 
 .search-input {
-  flex: 1;
-  min-width: 0;
-  padding: 0.7rem 0.95rem;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 0.78rem 1.25rem;
   font-family: inherit;
   font-size: 1rem;
   color: #ffffff;
-  background-color: var(--glass-bg-strong);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-card-sm);
+  text-shadow: 0 1px 4px rgba(8, 24, 42, 0.24);
+  background: transparent;
+  border: none;
+  border-radius: 999px;
   outline: none;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .search-input::placeholder {
-  color: rgba(255, 255, 255, 0.74);
-}
-
-.search-input:focus {
-  background-color: rgba(255, 255, 255, 0.3);
-  border-color: var(--glass-border-strong);
-  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.24), var(--shadow-card-sm);
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .search-button {
-  padding: 0.7rem 1.25rem;
+  position: relative;
+  padding: 0.78rem 1.35rem;
   font-family: inherit;
   font-size: 0.95rem;
   font-weight: 600;
   color: #ffffff;
-  text-shadow: 0 1px 4px rgba(8, 24, 42, 0.35);
-  background-color: var(--glass-btn-bg);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid var(--glass-border-strong);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-card-sm);
+  text-shadow: 0 1px 6px rgba(6, 20, 36, 0.45);
+  background: linear-gradient(
+    145deg,
+    rgba(16, 56, 98, 0.62) 0%,
+    rgba(10, 38, 68, 0.5) 100%
+  );
+  backdrop-filter: url(#liquid-glass-refract) blur(12px) saturate(185%);
+  -webkit-backdrop-filter: blur(24px) saturate(185%);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 999px;
+  box-shadow:
+    0 14px 30px rgba(6, 22, 40, 0.26),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.72),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.28);
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.15s ease;
+  overflow: hidden;
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-button::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 12px;
+  right: 12px;
+  height: 44%;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
 }
 
 .search-button:hover {
-  background-color: var(--glass-btn-hover);
-  transform: translateY(-1px);
+  background: linear-gradient(
+    145deg,
+    rgba(16, 56, 98, 0.74) 0%,
+    rgba(10, 38, 68, 0.62) 100%
+  );
+  transform: translateY(-1px) scale(1.02);
+  box-shadow:
+    0 18px 34px rgba(6, 22, 40, 0.3),
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.85),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.34);
+}
+
+.search-button:active {
+  transform: translateY(0) scale(0.985);
 }
 
 .search-button:focus-visible {
-  outline: 3px solid rgba(255, 255, 255, 0.5);
+  outline: 3px solid rgba(255, 255, 255, 0.55);
   outline-offset: 2px;
 }
 

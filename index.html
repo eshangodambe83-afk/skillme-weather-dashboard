@@ -72,19 +72,32 @@
     <div class="atmo-mist"></div>
   </div>
 
+  <svg class="liquid-glass-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="liquid-glass-refract" x="-15%" y="-15%" width="130%" height="130%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.018 0.045" numOctaves="2" seed="7" result="lensNoise" />
+        <feGaussianBlur in="lensNoise" stdDeviation="4" result="smoothLens" />
+        <feDisplacementMap in="SourceGraphic" in2="smoothLens" scale="18" xChannelSelector="R" yChannelSelector="G" result="bent" />
+        <feColorMatrix in="bent" type="saturate" values="1.45" />
+      </filter>
+    </defs>
+  </svg>
+
   <main class="dashboard">
     <header class="dashboard-header">
       <h1 class="dashboard-title">Weather Dashboard</h1>
       <form class="search-form" role="search">
         <label class="search-label" for="city-input">City</label>
-        <input
-          class="search-input"
-          type="text"
-          id="city-input"
-          name="city"
-          placeholder="Search for a city..."
-          aria-label="Search for a city"
-        >
+        <div class="search-input-wrap">
+          <input
+            class="search-input"
+            type="text"
+            id="city-input"
+            name="city"
+            placeholder="Search for a city..."
+            aria-label="Search for a city"
+          >
+        </div>
         <button class="search-button" type="submit">Search</button>
       </form>
     </header>
