@@ -404,6 +404,30 @@ body.weather-rainy .atmo-mist {
   outline-offset: 2px;
 }
 
+.search-input-wrap.is-invalid {
+  box-shadow:
+    0 8px 24px rgba(8, 24, 42, 0.14),
+    0 0 0 2px rgba(255, 130, 130, 0.85),
+    inset 0 0.75px 0 rgba(255, 255, 255, 0.55);
+}
+
+.search-error {
+  flex-basis: 100%;
+  margin: 0.15rem 0 0;
+  padding: 0.42rem 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #fff5f5;
+  background: rgba(153, 27, 27, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 0.75px solid rgba(255, 180, 180, 0.55);
+  border-radius: 999px;
+  text-align: right;
+  align-self: flex-end;
+  max-width: fit-content;
+}
+
 .search-label {
   font-size: 0.95rem;
   font-weight: 600;
