@@ -3,20 +3,20 @@
   --color-hero-muted: rgba(255, 255, 255, 0.84);
 
   /* Frosted glass tokens over full-page sky */
-  --glass-bg: rgba(255, 255, 255, 0.16);
-  --glass-bg-hover: rgba(255, 255, 255, 0.28);
-  --glass-bg-active: rgba(255, 255, 255, 0.32);
-  --glass-bg-strong: rgba(255, 255, 255, 0.22);
-  --glass-border: rgba(255, 255, 255, 0.34);
+  --glass-bg: rgba(18, 46, 78, 0.24);
+  --glass-bg-hover: rgba(255, 255, 255, 0.24);
+  --glass-bg-active: rgba(255, 255, 255, 0.28);
+  --glass-bg-strong: rgba(18, 46, 78, 0.22);
+  --glass-border: rgba(255, 255, 255, 0.3);
   --glass-border-strong: rgba(255, 255, 255, 0.56);
-  --glass-blur: blur(20px) saturate(155%);
-  --glass-btn-bg: rgba(14, 48, 84, 0.56);
-  --glass-btn-hover: rgba(14, 48, 84, 0.72);
+  --glass-blur: blur(18px) saturate(155%);
+  --glass-btn-bg: rgba(12, 40, 72, 0.52);
+  --glass-btn-hover: rgba(12, 40, 72, 0.68);
 
-  --space-xs: 0.5rem;
-  --space-sm: 0.75rem;
-  --space-md: 1.25rem;
-  --space-lg: 2rem;
+  --space-xs: 0.45rem;
+  --space-sm: 0.65rem;
+  --space-md: 1.1rem;
+  --space-lg: 1.45rem;
 
   --radius-sm: 0.65rem;
   --radius-md: 1rem;
@@ -82,8 +82,8 @@ body.weather-rainy {
   border-radius: 50%;
   background: radial-gradient(
     ellipse at center,
-    rgba(255, 246, 208, 0.56) 0%,
-    rgba(255, 212, 126, 0.24) 32%,
+    rgba(255, 240, 190, 0.34) 0%,
+    rgba(255, 208, 120, 0.15) 34%,
     rgba(255, 198, 110, 0) 68%
   );
   transition: opacity 0.55s ease, transform 0.55s ease;
@@ -93,14 +93,14 @@ body.weather-rainy {
   position: absolute;
   top: -150px;
   right: -130px;
-  width: 440px;
-  height: 440px;
+  width: 420px;
+  height: 420px;
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    rgba(255, 255, 246, 0.96) 0%,
-    rgba(255, 242, 194, 0.72) 22%,
-    rgba(255, 214, 128, 0.28) 46%,
+    rgba(255, 252, 232, 0.72) 0%,
+    rgba(255, 236, 178, 0.44) 24%,
+    rgba(255, 210, 120, 0.18) 48%,
     rgba(255, 198, 102, 0) 72%
   );
   filter: blur(2px);
@@ -325,13 +325,13 @@ body.weather-rainy .atmo-mist {
 .dashboard-header {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
   gap: var(--space-md);
 }
 
 .dashboard-title {
-  margin: 0;
+  margin: 0.35rem 0 0;
   font-size: 1.75rem;
   font-weight: 700;
   letter-spacing: -0.025em;
@@ -348,6 +348,7 @@ body.weather-rainy .atmo-mist {
 }
 
 .header-controls {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -370,9 +371,9 @@ body.weather-rainy .atmo-mist {
   align-items: center;
   padding: 0.22rem;
   border-radius: 999px;
-  background: rgba(12, 42, 74, 0.32);
-  backdrop-filter: url(#liquid-glass-refract) blur(14px) saturate(165%);
-  -webkit-backdrop-filter: blur(20px) saturate(165%);
+  background: rgba(12, 40, 72, 0.44);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
   border: 0.75px solid rgba(255, 255, 255, 0.36);
   box-shadow:
     0 8px 22px rgba(8, 24, 42, 0.16),
@@ -412,20 +413,22 @@ body.weather-rainy .atmo-mist {
 }
 
 .search-error {
-  flex-basis: 100%;
-  margin: 0.15rem 0 0;
-  padding: 0.42rem 0.85rem;
-  font-size: 0.88rem;
+  position: absolute;
+  top: calc(100% + 0.4rem);
+  right: 0;
+  z-index: 10;
+  margin: 0;
+  padding: 0.38rem 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
   color: #fff5f5;
-  background: rgba(153, 27, 27, 0.55);
+  background: rgba(153, 27, 27, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 0.75px solid rgba(255, 180, 180, 0.55);
+  border: 0.75px solid rgba(255, 195, 195, 0.6);
   border-radius: 999px;
-  text-align: right;
-  align-self: flex-end;
-  max-width: fit-content;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  white-space: nowrap;
 }
 
 .search-label {
@@ -441,15 +444,14 @@ body.weather-rainy .atmo-mist {
   flex: 1;
   min-width: 0;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.09);
-  backdrop-filter: url(#liquid-glass-refract) blur(14px) saturate(165%) brightness(1.04);
-  -webkit-backdrop-filter: blur(20px) saturate(165%) brightness(1.04);
+  background: rgba(12, 40, 72, 0.26);
+  backdrop-filter: blur(18px) saturate(165%) brightness(1.04);
+  -webkit-backdrop-filter: blur(18px) saturate(165%) brightness(1.04);
   box-shadow:
-    0 8px 24px rgba(8, 24, 42, 0.14),
+    0 8px 24px rgba(8, 24, 42, 0.16),
     0 1px 3px rgba(8, 24, 42, 0.08),
-    inset 0 0.75px 0 rgba(255, 255, 255, 0.52),
-    inset 0 -0.75px 0 rgba(255, 255, 255, 0.2),
-    inset 0 0 12px rgba(255, 255, 255, 0.06);
+    inset 0 0.75px 0 rgba(255, 255, 255, 0.5),
+    inset 0 -0.75px 0 rgba(255, 255, 255, 0.18);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
@@ -504,19 +506,19 @@ body.weather-rainy .atmo-mist {
 
 .search-button {
   position: relative;
-  padding: 0.74rem 1.35rem;
+  padding: 0.7rem 1.3rem;
   font-family: inherit;
   font-size: 0.95rem;
   font-weight: 600;
   color: #ffffff;
   text-shadow: 0 1px 4px rgba(8, 24, 42, 0.35);
-  background: rgba(12, 42, 74, 0.36);
-  backdrop-filter: url(#liquid-glass-refract) blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 0.75px solid rgba(255, 255, 255, 0.34);
+  background: rgba(12, 40, 72, 0.52);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 0.75px solid rgba(255, 255, 255, 0.38);
   border-radius: 999px;
   box-shadow:
-    0 8px 22px rgba(8, 24, 42, 0.16),
+    0 8px 22px rgba(8, 24, 42, 0.18),
     inset 0 0.75px 0 rgba(255, 255, 255, 0.42),
     inset 0 -0.75px 0 rgba(255, 255, 255, 0.16);
   cursor: pointer;
@@ -622,7 +624,7 @@ body.weather-rainy .atmo-mist {
 }
 
 .detail-item {
-  background-color: rgba(255, 255, 255, 0.14);
+  background-color: rgba(12, 40, 72, 0.24);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.24);
