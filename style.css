@@ -415,42 +415,60 @@ body.weather-rainy .atmo-mist {
 .search-error {
   position: absolute;
   top: calc(100% + 0.4rem);
+  left: 0;
   right: 0;
   z-index: 10;
-  margin: 0;
-  padding: 0.38rem 0.85rem;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
+  padding: 0.45rem 0.95rem;
   font-size: 0.84rem;
   font-weight: 600;
+  line-height: 1.35;
   color: #fff5f5;
-  background: rgba(153, 27, 27, 0.78);
+  background: rgba(153, 27, 27, 0.84);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 0.75px solid rgba(255, 195, 195, 0.6);
-  border-radius: 999px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-  white-space: nowrap;
+  border-radius: 0.9rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+  text-align: center;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .loading-status {
   position: absolute;
   top: calc(100% + 0.4rem);
+  left: 0;
   right: 0;
   z-index: 10;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.45rem;
-  margin: 0;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto;
   padding: 0.36rem 0.85rem;
   font-size: 0.84rem;
   font-weight: 600;
   color: #ffffff;
-  background: rgba(12, 40, 72, 0.72);
+  background: rgba(12, 40, 72, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 0.75px solid rgba(255, 255, 255, 0.45);
   border-radius: 999px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
   white-space: nowrap;
+}
+
+.hourly-section.is-hidden,
+.forecast-section.is-hidden {
+  display: none;
 }
 
 .loading-status[hidden],
@@ -858,6 +876,13 @@ body.weather-rainy .atmo-mist {
 @media (max-width: 600px) {
   body {
     padding: var(--space-md) var(--space-sm);
+  }
+
+  .search-error,
+  .loading-status {
+    position: static;
+    width: 100%;
+    margin: 0.25rem auto 0;
   }
 
   .current-weather {

@@ -49,7 +49,7 @@ const sampleWeather = {
   ],
 };
 
-let activeWeather = structuredClone(sampleWeather);
+let activeWeather = null;
 let activeUnit = 'C';
 let activeDayIndex = 0;
 
@@ -70,6 +70,8 @@ const currentWind = document.querySelector('.current-wind');
 const currentHumidity = document.querySelector('.current-humidity');
 const currentUv = document.querySelector('.current-uv');
 const currentPressure = document.querySelector('.current-pressure');
+const hourlySection = document.querySelector('.hourly-section');
+const forecastSection = document.querySelector('.forecast-section');
 const hourlyRow = document.querySelector('.hourly-row');
 const forecastRow = document.querySelector('.forecast-row');
 const unitButtons = document.querySelectorAll('.unit-button');
@@ -145,12 +147,22 @@ function createWeatherIcon(iconId, label, className) {
   return svg;
 }
 
+function setForecastVisibility(visible) {
+  if (hourlySection) hourlySection.classList.toggle('is-hidden', !visible);
+  if (forecastSection) forecastSection.classList.toggle('is-hidden', !visible);
+}
+
 function setLoading(isLoading) {
   if (loadingStatus) {
     loadingStatus.hidden = !isLoading;
   }
   if (searchButton) {
     searchButton.disabled = isLoading;
+  }
+  if (isLoading && !activeWeather) {
+    setForecastVisibility(false);
+    if (currentCity) currentCity.textContent = 'Loading...';
+    if (currentCondition) currentCondition.textContent = 'Fetching live weather';
   }
 }
 
@@ -351,7 +363,7 @@ function buildWeatherModel(cityLabel, apiData) {
   return {
     city: cityLabel,
     current: currentModel,
-    hourly: hourlyModel.length ? hourlyModel : activeWeather.hourly,
+    hourly: hourlyModel,
     forecast: forecastModel,
   };
 }
@@ -400,6 +412,7 @@ async function loadWeatherByCity(city, { clearInput = false } = {}) {
     const data = await fetchForecast(place.latitude, place.longitude);
     activeWeather = buildWeatherModel(place.label, data);
     activeDayIndex = 0;
+    setForecastVisibility(true);
     renderCurrent(activeWeather.city, activeWeather.current);
     renderHourly(activeWeather.hourly);
     renderForecast(activeWeather.forecast);
@@ -409,6 +422,10 @@ async function loadWeatherByCity(city, { clearInput = false } = {}) {
       showSearchError(`City "${city}" not found. Check the spelling and try again.`);
     } else {
       showSearchError('Could not load weather data. Please check your connection and try again.');
+    }
+    if (!activeWeather) {
+      if (currentCity) currentCity.textContent = '--';
+      if (currentCondition) currentCondition.textContent = 'No weather data loaded';
     }
   } finally {
     setLoading(false);
@@ -422,11 +439,16 @@ async function loadWeatherByCoords(latitude, longitude, label) {
     const data = await fetchForecast(latitude, longitude);
     activeWeather = buildWeatherModel(label, data);
     activeDayIndex = 0;
+    setForecastVisibility(true);
     renderCurrent(activeWeather.city, activeWeather.current);
     renderHourly(activeWeather.hourly);
     renderForecast(activeWeather.forecast);
   } catch {
-    showSearchError('Could not load weather for your location. Showing default data.');
+    showSearchError('Could not load weather for your location. Please search for a city.');
+    if (!activeWeather) {
+      if (currentCity) currentCity.textContent = '--';
+      if (currentCondition) currentCondition.textContent = 'No weather data loaded';
+    }
   } finally {
     setLoading(false);
   }
@@ -443,9 +465,11 @@ unitButtons.forEach((button) => {
       btn.classList.toggle('is-active', isSelected);
       btn.setAttribute('aria-pressed', String(isSelected));
     });
-    renderCurrent(activeWeather.city, activeWeather.current);
-    renderHourly(activeWeather.hourly);
-    renderForecast(activeWeather.forecast);
+    if (activeWeather) {
+      renderCurrent(activeWeather.city, activeWeather.current);
+      renderHourly(activeWeather.hourly);
+      renderForecast(activeWeather.forecast);
+    }
   });
 });
 
@@ -471,10 +495,9 @@ if (searchForm && searchInput) {
   });
 }
 
-// Initial render with sampleWeather, then Geolocation -> live weather (fallback: Mumbai)
-renderCurrent(activeWeather.city, activeWeather.current);
-renderHourly(activeWeather.hourly);
-renderForecast(activeWeather.forecast);
+// Hide forecast sections until live data arrives (prevents sample data flash)
+setForecastVisibility(false);
+setLoading(true);
 
 if ('geolocation' in navigator) {
   navigator.geolocation.getCurrentPosition(
