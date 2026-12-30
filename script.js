@@ -1,13 +1,26 @@
-// Week 2 — Rendering Weather Data with JavaScript
-// All weather data lives in sampleWeather; current, hourly, and 7-day
-// forecast cards are rendered dynamically from this object.
+// Week 3 — Live Weather from the Open-Meteo API
+// Keeps sampleWeather as initial/offline fallback plus renderCurrent(),
+// renderHourly(), and renderForecast() from Week 2.
+
+const GEOCODING_URL = 'https://geocoding-api.open-meteo.com/v1/search';
+const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
+const DEFAULT_CITY = 'Mumbai';
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+const WEATHER_CLASSES = [
+  'weather-sunny',
+  'weather-partly-cloudy',
+  'weather-cloudy',
+  'weather-rainy',
+];
 
 const sampleWeather = {
-  city: 'Mumbai',
+  city: 'Mumbai, India',
   current: {
     tempC: 29,
     feelsC: 32,
-    condition: 'Partly Cloudy',
+    condition: 'Partly cloudy',
+    emoji: '⛅',
     weather: 'partly-cloudy',
     icon: 'icon-partly-cloudy',
     wind: '14 km/h',
@@ -17,131 +30,35 @@ const sampleWeather = {
   },
   hourly: [
     { time: 'Now', icon: 'icon-partly-cloudy', label: 'Partly cloudy', tempC: 29 },
-    { time: '2 PM', icon: 'icon-sunny', label: 'Sunny', tempC: 30 },
-    { time: '3 PM', icon: 'icon-sunny', label: 'Sunny', tempC: 31 },
+    { time: '2 PM', icon: 'icon-sunny', label: 'Clear sky', tempC: 30 },
+    { time: '3 PM', icon: 'icon-sunny', label: 'Clear sky', tempC: 31 },
     { time: '4 PM', icon: 'icon-partly-cloudy', label: 'Partly cloudy', tempC: 30 },
     { time: '5 PM', icon: 'icon-partly-cloudy', label: 'Partly cloudy', tempC: 29 },
-    { time: '6 PM', icon: 'icon-cloudy', label: 'Cloudy', tempC: 28 },
-    { time: '7 PM', icon: 'icon-cloudy', label: 'Cloudy', tempC: 27 },
-    { time: '8 PM', icon: 'icon-rainy', label: 'Rainy', tempC: 26 },
+    { time: '6 PM', icon: 'icon-cloudy', label: 'Fog', tempC: 28 },
+    { time: '7 PM', icon: 'icon-cloudy', label: 'Fog', tempC: 27 },
+    { time: '8 PM', icon: 'icon-rainy', label: 'Rain', tempC: 26 },
   ],
   forecast: [
-    {
-      day: 'Mon',
-      weather: 'sunny',
-      condition: 'Sunny',
-      icon: 'icon-sunny',
-      tempC: 31,
-      highC: 31,
-      lowC: 24,
-      feelsC: 34,
-      wind: '10 km/h',
-      humidity: '52%',
-      uv: '8 · Very High',
-      pressure: '1014 hPa',
-    },
-    {
-      day: 'Tue',
-      weather: 'partly-cloudy',
-      condition: 'Partly Cloudy',
-      icon: 'icon-partly-cloudy',
-      tempC: 29,
-      highC: 30,
-      lowC: 24,
-      feelsC: 32,
-      wind: '14 km/h',
-      humidity: '68%',
-      uv: '6 · High',
-      pressure: '1012 hPa',
-    },
-    {
-      day: 'Wed',
-      weather: 'cloudy',
-      condition: 'Cloudy',
-      icon: 'icon-cloudy',
-      tempC: 28,
-      highC: 28,
-      lowC: 23,
-      feelsC: 30,
-      wind: '18 km/h',
-      humidity: '74%',
-      uv: '4 · Moderate',
-      pressure: '1009 hPa',
-    },
-    {
-      day: 'Thu',
-      weather: 'rainy',
-      condition: 'Rainy',
-      icon: 'icon-rainy',
-      tempC: 26,
-      highC: 26,
-      lowC: 22,
-      feelsC: 28,
-      wind: '22 km/h',
-      humidity: '86%',
-      uv: '2 · Low',
-      pressure: '1004 hPa',
-    },
-    {
-      day: 'Fri',
-      weather: 'rainy',
-      condition: 'Light Rain',
-      icon: 'icon-rainy',
-      tempC: 27,
-      highC: 27,
-      lowC: 22,
-      feelsC: 29,
-      wind: '19 km/h',
-      humidity: '82%',
-      uv: '3 · Moderate',
-      pressure: '1006 hPa',
-    },
-    {
-      day: 'Sat',
-      weather: 'partly-cloudy',
-      condition: 'Partly Cloudy',
-      icon: 'icon-partly-cloudy',
-      tempC: 29,
-      highC: 29,
-      lowC: 23,
-      feelsC: 31,
-      wind: '13 km/h',
-      humidity: '65%',
-      uv: '6 · High',
-      pressure: '1011 hPa',
-    },
-    {
-      day: 'Sun',
-      weather: 'sunny',
-      condition: 'Sunny',
-      icon: 'icon-sunny',
-      tempC: 32,
-      highC: 32,
-      lowC: 25,
-      feelsC: 35,
-      wind: '9 km/h',
-      humidity: '49%',
-      uv: '8 · Very High',
-      pressure: '1015 hPa',
-    },
+    { day: 'Mon', weather: 'sunny', condition: 'Clear sky', emoji: '☀️', icon: 'icon-sunny', tempC: 31, highC: 31, lowC: 24, feelsC: 34, wind: '10 km/h', humidity: '52%', uv: '8 · Very High', pressure: '1014 hPa' },
+    { day: 'Tue', weather: 'partly-cloudy', condition: 'Partly cloudy', emoji: '⛅', icon: 'icon-partly-cloudy', tempC: 29, highC: 30, lowC: 24, feelsC: 32, wind: '14 km/h', humidity: '68%', uv: '6 · High', pressure: '1012 hPa' },
+    { day: 'Wed', weather: 'cloudy', condition: 'Fog', emoji: '🌫️', icon: 'icon-cloudy', tempC: 28, highC: 28, lowC: 23, feelsC: 30, wind: '18 km/h', humidity: '74%', uv: '4 · Moderate', pressure: '1009 hPa' },
+    { day: 'Thu', weather: 'rainy', condition: 'Rain', emoji: '🌧️', icon: 'icon-rainy', tempC: 26, highC: 26, lowC: 22, feelsC: 28, wind: '22 km/h', humidity: '86%', uv: '2 · Low', pressure: '1004 hPa' },
+    { day: 'Fri', weather: 'rainy', condition: 'Rain showers', emoji: '🌧️', icon: 'icon-rainy', tempC: 27, highC: 27, lowC: 22, feelsC: 29, wind: '19 km/h', humidity: '82%', uv: '3 · Moderate', pressure: '1006 hPa' },
+    { day: 'Sat', weather: 'partly-cloudy', condition: 'Partly cloudy', emoji: '⛅', icon: 'icon-partly-cloudy', tempC: 29, highC: 29, lowC: 23, feelsC: 31, wind: '13 km/h', humidity: '65%', uv: '6 · High', pressure: '1011 hPa' },
+    { day: 'Sun', weather: 'sunny', condition: 'Clear sky', emoji: '☀️', icon: 'icon-sunny', tempC: 32, highC: 32, lowC: 25, feelsC: 35, wind: '9 km/h', humidity: '49%', uv: '8 · Very High', pressure: '1015 hPa' },
   ],
 };
 
-const SVG_NS = 'http://www.w3.org/2000/svg';
-const WEATHER_CLASSES = [
-  'weather-sunny',
-  'weather-partly-cloudy',
-  'weather-cloudy',
-  'weather-rainy',
-];
-
+let activeWeather = structuredClone(sampleWeather);
 let activeUnit = 'C';
-let activeDayIndex = 1; // Default: Tue (matches sampleWeather.current)
+let activeDayIndex = 0;
 
 const searchForm = document.querySelector('.search-form');
 const searchInput = document.querySelector('.search-input');
 const searchInputWrap = document.querySelector('.search-input-wrap');
+const searchButton = document.querySelector('.search-button');
 const searchError = document.querySelector('#search-error');
+const loadingStatus = document.querySelector('#loading-status');
 const currentWeatherCard = document.querySelector('.current-weather');
 const currentCity = document.querySelector('.current-city');
 const currentCondition = document.querySelector('.current-condition');
@@ -157,17 +74,62 @@ const hourlyRow = document.querySelector('.hourly-row');
 const forecastRow = document.querySelector('.forecast-row');
 const unitButtons = document.querySelectorAll('.unit-button');
 
+function decodeWeatherCode(code) {
+  if (code === 0) {
+    return { text: 'Clear sky', emoji: '☀️', weather: 'sunny', icon: 'icon-sunny' };
+  }
+  if (code >= 1 && code <= 3) {
+    return { text: 'Partly cloudy', emoji: '⛅', weather: 'partly-cloudy', icon: 'icon-partly-cloudy' };
+  }
+  if (code === 45 || code === 48) {
+    return { text: 'Fog', emoji: '🌫️', weather: 'cloudy', icon: 'icon-cloudy' };
+  }
+  if (code === 51 || code === 53 || code === 55) {
+    return { text: 'Drizzle', emoji: '🌦️', weather: 'rainy', icon: 'icon-rainy' };
+  }
+  if (code === 61 || code === 63 || code === 65) {
+    return { text: 'Rain', emoji: '🌧️', weather: 'rainy', icon: 'icon-rainy' };
+  }
+  if (code === 71 || code === 73 || code === 75) {
+    return { text: 'Snow', emoji: '❄️', weather: 'cloudy', icon: 'icon-cloudy' };
+  }
+  if (code === 80 || code === 81 || code === 82) {
+    return { text: 'Rain showers', emoji: '🌧️', weather: 'rainy', icon: 'icon-rainy' };
+  }
+  if (code === 95) {
+    return { text: 'Thunderstorm', emoji: '⛈️', weather: 'rainy', icon: 'icon-rainy' };
+  }
+  return { text: 'Partly cloudy', emoji: '⛅', weather: 'partly-cloudy', icon: 'icon-partly-cloudy' };
+}
+
+function formatUvLabel(uv) {
+  if (uv == null || Number.isNaN(Number(uv))) return '--';
+  const rounded = Math.round(Number(uv));
+  if (rounded <= 2) return `${rounded} · Low`;
+  if (rounded <= 5) return `${rounded} · Moderate`;
+  if (rounded <= 7) return `${rounded} · High`;
+  if (rounded <= 10) return `${rounded} · Very High`;
+  return `${rounded} · Extreme`;
+}
+
 function formatTemp(celsius, withUnit) {
-  const value = activeUnit === 'F' ? Math.round((celsius * 9) / 5 + 32) : celsius;
+  const c = Number(celsius);
+  if (Number.isNaN(c)) return '--';
+  const value = activeUnit === 'F' ? Math.round((c * 9) / 5 + 32) : Math.round(c);
   return withUnit ? `${value}°${activeUnit}` : `${value}°`;
 }
 
-function formatCityName(raw) {
-  return raw
-    .trim()
-    .split(/\s+/)
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
-    .join(' ');
+function formatDayName(isoDate, index) {
+  if (index === 0) return 'Today';
+  const date = new Date(`${isoDate}T12:00:00`);
+  if (Number.isNaN(date.getTime())) return isoDate;
+  return date.toLocaleDateString('en-US', { weekday: 'short' });
+}
+
+function formatHourLabel(isoDateTime) {
+  const date = new Date(isoDateTime);
+  if (Number.isNaN(date.getTime())) return isoDateTime;
+  return date.toLocaleTimeString('en-US', { hour: 'numeric' });
 }
 
 function createWeatherIcon(iconId, label, className) {
@@ -181,6 +143,15 @@ function createWeatherIcon(iconId, label, className) {
   use.setAttribute('href', `#${iconId}`);
   svg.appendChild(use);
   return svg;
+}
+
+function setLoading(isLoading) {
+  if (loadingStatus) {
+    loadingStatus.hidden = !isLoading;
+  }
+  if (searchButton) {
+    searchButton.disabled = isLoading;
+  }
 }
 
 function showSearchError(message) {
@@ -209,7 +180,9 @@ function renderCurrent(city, data) {
 
   if (currentWeatherCard) currentWeatherCard.dataset.weather = data.weather;
   if (currentCity) currentCity.textContent = city;
-  if (currentCondition) currentCondition.textContent = data.condition;
+  if (currentCondition) {
+    currentCondition.textContent = data.emoji ? `${data.condition} ${data.emoji}` : data.condition;
+  }
   if (currentIcon && currentIconUse) {
     currentIconUse.setAttribute('href', `#${data.icon}`);
     currentIcon.setAttribute('aria-label', data.condition);
@@ -265,6 +238,10 @@ function renderForecast(forecastData) {
 
     const icon = createWeatherIcon(item.icon, item.condition, 'forecast-icon');
 
+    const condition = document.createElement('p');
+    condition.className = 'forecast-condition';
+    condition.textContent = item.emoji ? `${item.condition} ${item.emoji}` : item.condition;
+
     const temps = document.createElement('p');
     temps.className = 'forecast-temps';
 
@@ -277,14 +254,15 @@ function renderForecast(forecastData) {
     low.textContent = formatTemp(item.lowC, false);
 
     temps.append(high, low);
-    card.append(day, icon, temps);
+    card.append(day, icon, condition, temps);
 
     const selectDay = () => {
       activeDayIndex = index;
-      sampleWeather.current = {
+      activeWeather.current = {
         tempC: item.tempC,
         feelsC: item.feelsC,
         condition: item.condition,
+        emoji: item.emoji,
         weather: item.weather,
         icon: item.icon,
         wind: item.wind,
@@ -292,8 +270,8 @@ function renderForecast(forecastData) {
         uv: item.uv,
         pressure: item.pressure,
       };
-      renderCurrent(sampleWeather.city, sampleWeather.current);
-      renderForecast(sampleWeather.forecast);
+      renderCurrent(activeWeather.city, activeWeather.current);
+      renderForecast(activeWeather.forecast);
     };
 
     card.addEventListener('click', selectDay);
@@ -308,6 +286,152 @@ function renderForecast(forecastData) {
   });
 }
 
+function buildWeatherModel(cityLabel, apiData) {
+  const cur = apiData.current || {};
+  const daily = apiData.daily || {};
+  const hourly = apiData.hourly || {};
+  const curMeta = decodeWeatherCode(cur.weather_code);
+  const currentWindText = cur.wind_speed_10m != null ? `${Math.round(cur.wind_speed_10m)} km/h` : '--';
+  const currentHumidityText = cur.relative_humidity_2m != null ? `${Math.round(cur.relative_humidity_2m)}%` : '--';
+  const currentPressureText = cur.surface_pressure != null ? `${Math.round(cur.surface_pressure)} hPa` : '--';
+  const todayUv = Array.isArray(daily.uv_index_max) ? formatUvLabel(daily.uv_index_max[0]) : '--';
+
+  const currentModel = {
+    tempC: Math.round(cur.temperature_2m),
+    feelsC: Math.round(cur.apparent_temperature ?? cur.temperature_2m),
+    condition: curMeta.text,
+    emoji: curMeta.emoji,
+    weather: curMeta.weather,
+    icon: curMeta.icon,
+    wind: currentWindText,
+    humidity: currentHumidityText,
+    uv: todayUv,
+    pressure: currentPressureText,
+  };
+
+  // Next 8 hourly entries starting from the current local hour
+  const hourlyTimes = Array.isArray(hourly.time) ? hourly.time : [];
+  const currentTimePrefix = typeof cur.time === 'string' ? cur.time.slice(0, 13) : '';
+  let startIdx = hourlyTimes.findIndex((t) => currentTimePrefix && t.startsWith(currentTimePrefix));
+  if (startIdx < 0) startIdx = 0;
+
+  const hourlyModel = hourlyTimes.slice(startIdx, startIdx + 8).map((timeStr, idx) => {
+    const meta = decodeWeatherCode(hourly.weather_code?.[startIdx + idx]);
+    return {
+      time: idx === 0 ? 'Now' : formatHourLabel(timeStr),
+      icon: meta.icon,
+      label: meta.text,
+      tempC: Math.round(hourly.temperature_2m?.[startIdx + idx] ?? currentModel.tempC),
+    };
+  });
+
+  // 7-day daily forecast
+  const dailyTimes = Array.isArray(daily.time) ? daily.time.slice(0, 7) : [];
+  const forecastModel = dailyTimes.map((dateStr, idx) => {
+    const meta = decodeWeatherCode(daily.weather_code?.[idx]);
+    const highC = Math.round(daily.temperature_2m_max?.[idx] ?? currentModel.tempC);
+    const lowC = Math.round(daily.temperature_2m_min?.[idx] ?? currentModel.tempC);
+    return {
+      day: formatDayName(dateStr, idx),
+      weather: meta.weather,
+      condition: meta.text,
+      emoji: meta.emoji,
+      icon: meta.icon,
+      tempC: idx === 0 ? currentModel.tempC : highC,
+      highC,
+      lowC,
+      feelsC: idx === 0 ? currentModel.feelsC : highC,
+      wind: currentWindText,
+      humidity: currentHumidityText,
+      uv: formatUvLabel(daily.uv_index_max?.[idx]),
+      pressure: currentPressureText,
+    };
+  });
+
+  return {
+    city: cityLabel,
+    current: currentModel,
+    hourly: hourlyModel.length ? hourlyModel : activeWeather.hourly,
+    forecast: forecastModel,
+  };
+}
+
+async function fetchCoordinates(city) {
+  const url = `${GEOCODING_URL}?name=${encodeURIComponent(city)}&count=1`;
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Geocoding failed (${response.status})`);
+  }
+  const data = await response.json();
+  if (!data.results || data.results.length === 0) {
+    const err = new Error('CITY_NOT_FOUND');
+    err.code = 'CITY_NOT_FOUND';
+    throw err;
+  }
+  const place = data.results[0];
+  return {
+    latitude: place.latitude,
+    longitude: place.longitude,
+    label: place.country ? `${place.name}, ${place.country}` : place.name,
+  };
+}
+
+async function fetchForecast(latitude, longitude) {
+  const params = new URLSearchParams({
+    latitude: String(latitude),
+    longitude: String(longitude),
+    current: 'temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code,apparent_temperature,surface_pressure',
+    hourly: 'temperature_2m,weather_code',
+    daily: 'temperature_2m_max,temperature_2m_min,weather_code,uv_index_max',
+    timezone: 'auto',
+  });
+  const response = await fetch(`${FORECAST_URL}?${params.toString()}`);
+  if (!response.ok) {
+    throw new Error(`Forecast failed (${response.status})`);
+  }
+  return response.json();
+}
+
+async function loadWeatherByCity(city, { clearInput = false } = {}) {
+  clearSearchError();
+  setLoading(true);
+  try {
+    const place = await fetchCoordinates(city);
+    const data = await fetchForecast(place.latitude, place.longitude);
+    activeWeather = buildWeatherModel(place.label, data);
+    activeDayIndex = 0;
+    renderCurrent(activeWeather.city, activeWeather.current);
+    renderHourly(activeWeather.hourly);
+    renderForecast(activeWeather.forecast);
+    if (clearInput && searchInput) searchInput.value = '';
+  } catch (err) {
+    if (err.code === 'CITY_NOT_FOUND') {
+      showSearchError(`City "${city}" not found. Check the spelling and try again.`);
+    } else {
+      showSearchError('Could not load weather data. Please check your connection and try again.');
+    }
+  } finally {
+    setLoading(false);
+  }
+}
+
+async function loadWeatherByCoords(latitude, longitude, label) {
+  clearSearchError();
+  setLoading(true);
+  try {
+    const data = await fetchForecast(latitude, longitude);
+    activeWeather = buildWeatherModel(label, data);
+    activeDayIndex = 0;
+    renderCurrent(activeWeather.city, activeWeather.current);
+    renderHourly(activeWeather.hourly);
+    renderForecast(activeWeather.forecast);
+  } catch {
+    showSearchError('Could not load weather for your location. Showing default data.');
+  } finally {
+    setLoading(false);
+  }
+}
+
 // Unit toggle (°C / °F)
 unitButtons.forEach((button) => {
   button.addEventListener('click', () => {
@@ -319,13 +443,13 @@ unitButtons.forEach((button) => {
       btn.classList.toggle('is-active', isSelected);
       btn.setAttribute('aria-pressed', String(isSelected));
     });
-    renderCurrent(sampleWeather.city, sampleWeather.current);
-    renderHourly(sampleWeather.hourly);
-    renderForecast(sampleWeather.forecast);
+    renderCurrent(activeWeather.city, activeWeather.current);
+    renderHourly(activeWeather.hourly);
+    renderForecast(activeWeather.forecast);
   });
 });
 
-// Search box validation + city update
+// Search box validation + live Open-Meteo lookup
 if (searchForm && searchInput) {
   searchInput.addEventListener('input', () => {
     if (searchInput.value.trim()) {
@@ -343,14 +467,29 @@ if (searchForm && searchInput) {
       return;
     }
 
-    clearSearchError();
-    sampleWeather.city = formatCityName(query);
-    renderCurrent(sampleWeather.city, sampleWeather.current);
-    searchInput.value = '';
+    loadWeatherByCity(query, { clearInput: true });
   });
 }
 
-// Initial render from sampleWeather
-renderCurrent(sampleWeather.city, sampleWeather.current);
-renderHourly(sampleWeather.hourly);
-renderForecast(sampleWeather.forecast);
+// Initial render with sampleWeather, then Geolocation -> live weather (fallback: Mumbai)
+renderCurrent(activeWeather.city, activeWeather.current);
+renderHourly(activeWeather.hourly);
+renderForecast(activeWeather.forecast);
+
+if ('geolocation' in navigator) {
+  navigator.geolocation.getCurrentPosition(
+    (position) => {
+      loadWeatherByCoords(
+        position.coords.latitude,
+        position.coords.longitude,
+        'Your Location'
+      );
+    },
+    () => {
+      loadWeatherByCity(DEFAULT_CITY);
+    },
+    { timeout: 6000, maximumAge: 300000 }
+  );
+} else {
+  loadWeatherByCity(DEFAULT_CITY);
+}

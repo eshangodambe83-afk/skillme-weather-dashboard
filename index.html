@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Weather Dashboard</title>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body class="weather-partly-cloudy">
   <div class="weather-backdrop" aria-hidden="true">
@@ -162,6 +162,11 @@
           <button class="unit-button" type="button" data-unit="F" aria-pressed="false">°F</button>
         </div>
 
+        <p class="loading-status" id="loading-status" role="status" aria-live="polite" hidden>
+          <span class="loading-spinner" aria-hidden="true"></span>
+          <span>Loading...</span>
+        </p>
+
         <p class="search-error" id="search-error" role="alert" aria-live="polite" hidden></p>
       </div>
     </header>
@@ -215,6 +220,6 @@
     </section>
   </main>
 
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
