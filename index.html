@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Weather Dashboard</title>
-  <link rel="stylesheet" href="style.css?v=4">
+  <link rel="stylesheet" href="style.css?v=5">
 </head>
 <body class="weather-partly-cloudy">
   <div class="weather-backdrop" aria-hidden="true">
@@ -175,7 +175,22 @@
       <h2 id="current-weather-heading" class="visually-hidden">Current Weather</h2>
       <div class="current-main">
         <div class="current-location">
-          <p class="current-city">--</p>
+          <div class="current-city-row">
+            <p class="current-city">--</p>
+            <button
+              class="save-city-button"
+              id="save-city-btn"
+              type="button"
+              aria-pressed="false"
+              aria-label="Save current city"
+              disabled
+            >
+              <svg class="save-city-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 3.5h12a1 1 0 0 1 1 1V20.5l-7-4.5-7 4.5V4.5a1 1 0 0 1 1-1Z" />
+              </svg>
+              <span class="save-city-label">Save city</span>
+            </button>
+          </div>
           <p class="current-condition">--</p>
           <p class="current-feels">Feels like <span class="feels-value">--</span></p>
         </div>
@@ -207,6 +222,16 @@
       </dl>
     </section>
 
+    <section class="saved-section" aria-labelledby="saved-heading">
+      <div class="saved-header">
+        <h2 id="saved-heading" class="section-heading">Saved Cities</h2>
+        <span class="saved-count" id="saved-count" aria-live="polite">0 saved</span>
+      </div>
+      <!-- Populated dynamically by renderSavedCities() in script.js -->
+      <div class="saved-list" id="saved-list"></div>
+      <p class="saved-empty" id="saved-empty">No saved cities yet. Search for a city and tap Save city to pin it here.</p>
+    </section>
+
     <section class="hourly-section" aria-labelledby="hourly-heading">
       <h2 id="hourly-heading" class="section-heading">Hourly Forecast</h2>
       <!-- Populated dynamically by renderHourly() in script.js -->
@@ -218,8 +243,11 @@
       <!-- Populated dynamically by renderForecast() in script.js -->
       <div class="forecast-row"></div>
     </section>
+    <footer class="dashboard-footer">
+      <p class="footer-text">Eshan Godambe &middot; Built during my SkillMe internship</p>
+    </footer>
   </main>
 
-  <script src="script.js?v=4"></script>
+  <script src="script.js?v=5"></script>
 </body>
 </html>

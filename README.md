@@ -1,25 +1,35 @@
-# Weather Dashboard (Week 3 — Live Weather from Open-Meteo API)
+# Weather Dashboard (SkillMe Weeks 1–4)
 
-An Apple Weather-inspired weather dashboard built for **SkillMe Internship — Weeks 1, 2 & 3** using semantic HTML, CSS, and vanilla JavaScript (no frameworks, no API keys).
+An Apple Weather-inspired, responsive weather dashboard built with semantic HTML, CSS, and vanilla JavaScript (no frameworks, no API keys).
 
 **Live Demo:** https://skillme-weather-dashboard.netlify.app
 
-## Week 3 Features (Open-Meteo Live API)
+## Features
 
-- **Geocoding + Forecast APIs:** Searching any city converts it to coordinates via `https://geocoding-api.open-meteo.com/v1/search` and fetches live weather from `https://api.open-meteo.com/v1/forecast` (no API key required).
-- **Real current weather:** Live temperature, feels-like, humidity, wind speed, UV index, pressure, condition text + emoji, and inline SVG icon mapped from WMO `weather_code`.
-- **Live Hourly & 7-Day Forecasts:** Dynamically rendered from Open-Meteo's `hourly` and `daily` arrays with day names, conditions, emojis, and high/low temperatures.
-- **Loading state:** Frosted-glass `"Loading..."` spinner pill while fetching.
-- **Graceful error handling:** Clear on-page messages (no `alert()` boxes) for empty input, unknown cities, and network/API failures.
-- **Geolocation on load:** Uses the browser Geolocation API when permitted; falls back to live weather for **Mumbai** if denied or unavailable.
-- **Working °C / °F toggle:** Converts live current, feels-like, hourly, and 7-day temperatures instantly.
+### Week 4 — Saved Cities, Responsive Polish & Deploy
+- **Saved Cities list** with a **Save city / Saved** bookmark button, one-click loading of saved cities, and remove (`×`) buttons.
+- **`localStorage` persistence** so saved cities survive page refreshes, with duplicate prevention and a clear empty-state message.
+- **Mobile responsive polish** tested down to `375px` — zero horizontal overflow, full-width wrapped error banners, smooth touch scrolling (`overflow-x: auto`), and touch-friendly tap targets (`>= 44px` on mobile).
+- **Footer** crediting Eshan Godambe ("Built during my SkillMe internship").
 
-## Earlier Weeks Preserved
+### Week 3 — Live Weather from Open-Meteo API
+- Free **Geocoding + Forecast APIs** (no API key) for real temperature, feels-like, humidity, wind speed, UV index, pressure, hourly strip, and 7-day forecast.
+- WMO `weather_code` mapped to condition text, emoji, inline SVG icon, and dynamic full-page sky backdrop (Sunny, Partly cloudy, Fog/Cloudy, Rain/Drizzle/Thunderstorm).
+- Graceful loading state (`"Loading..."` spinner, zero placeholder flash) and on-page error states (empty input, unknown city, network failure) with no `alert()` boxes.
+- Browser **Geolocation API** on load with automatic fallback to live **Mumbai** weather.
 
-- Full-page dynamic atmospheric skies (Sunny, Partly Cloudy, Cloudy, Rainy) behind frosted/Liquid Glass UI.
-- Week 2 `sampleWeather` fallback object and `renderCurrent()`, `renderHourly()`, and `renderForecast()` rendering functions.
-- Responsive Flexbox & CSS Grid layouts with horizontal scrolling (`overflow-x: auto`) on small screens and zero inline styles.
+### Weeks 1 & 2 — Layout, Styling & Dynamic JS Rendering
+- Semantic HTML, zero inline styles, accessible labels (`label`, `aria-label`, `role="alert"`), Flexbox & CSS Grid layouts, and CSS custom properties.
+- Frosted/Liquid Glass UI over full-page atmospheric skies.
+- Live **°C / °F toggle** converting current, feels-like, hourly, and 7-day temperatures instantly.
+- Dynamic DOM rendering via `renderCurrent()`, `renderHourly()`, `renderForecast()`, and `renderSavedCities()` (with `sampleWeather` retained as reference object, never flashed during loading).
 
-## How to View
+## Files
+
+- `index.html` — Semantic shell, shared inline SVG icons, Saved Cities section, and footer.
+- `style.css` — Theme variables, responsive layout, atmospheric backdrops, frosted glass styles, and mobile tap-target polish.
+- `script.js` — Open-Meteo API integration, `localStorage` Saved Cities, dynamic rendering, unit toggle, and validation.
+
+## How to Run Locally
 
 Open `index.html` in any web browser, or visit the [live Netlify deployment](https://skillme-weather-dashboard.netlify.app).
